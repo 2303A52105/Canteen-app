@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<h2>Order Confirmation</h2>
+
+<div class="card mt-4">
+  <div class="card-body">
+    <h4>Thank you, {{ order.customer_name }}!</h4>
+    <p>Your order has been placed successfully.</p>
+
+    <hr>
+
+    <p><strong>Order ID:</strong> {{ order.id }}</p>
+    <p><strong>Phone:</strong> {{ order.phone }}</p>
+    <p><strong>Status:</strong> {{ order.status }}</p>
+
+    <h5 class="mt-4">Items:</h5>
+    <ul class="list-group">
+      {% for oi in order.items %}
+      <li class="list-group-item d-flex justify-content-between">
+        {{ oi.menu_item.name }} (x{{ oi.qty }})
+        <strong>{{ format_price(oi.qty * oi.price) }}</strong>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="mt-3 text-end">
+      <h4>Total: {{ format_price(order.total_amount) }}</h4>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Menu</a>
+</div>
+{% endblock %}

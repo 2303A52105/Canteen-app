@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Edit Item</h2>
+
+<form method="POST" enctype="multipart/form-data" class="shadow p-4 bg-light rounded">
+    <div class="mb-3">
+        <label class="form-label">Item Name</label>
+        <input name="name" class="form-control" value="{{ item.name }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="3">{{ item.description }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Price (₹)</label>
+        <input type="number" name="price" class="form-control" value="{{ item.price }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Current Image</label><br>
+        {% if item.image %}
+        <img src="{{ url_for('static', filename='uploads/' ~ item.image) }}" height="80" class="rounded mb-2">
+        {% else %}
+        -
+        {% endif %}
+        <input type="file" name="image" accept="image/*" class="form-control mt-2">
+    </div>
+
+    <button class="btn btn-primary">Update Item</button>
+    <a href="{{ url_for('admin_items') }}" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+
+{% endblock %}
